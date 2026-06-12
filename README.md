@@ -6,11 +6,20 @@
     ├── Makefile          # запуск сборки
     ├── Kbuild            # состав модуля
     ├── Build             # файлы сборки и собранный модуль kernel_fifo.ko
+    ├── check.py          # скрипт тестирования модуля
     └── src/
         ├── main.c        # module_init/exit, параметр max_size
         ├── params.c      # module_param_cb: set/get всех параметров (готово)
         ├── fifo_ops.c    # обёртки над kfifo (ТУТ твои TODO)
         └── fifo.h        # структуры, коды возврата, прототипы
+
+## Цели make
+    make                 # сборка в -> build/kernel_stack.ko
+    make clean           # очистка файлов сборки
+    make load            # загрузка модуля в ядро
+    make unload          # выгрузка модуля из ядра
+    make check           # запуск скрипта тестирования модуля
+    make format          # запуск форматирования иходного кода
 
 ## Сборка и проверка
 
